@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanné | Product Details</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .product-page {
+      padding: 8rem 0 4rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .product-gallery {
+      background-color: var(--bg-secondary);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+    
+    .product-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info h1 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+    
+    .product-info .subtitle {
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .price-wrap .price-original {
+      font-size: 1.2rem;
+    }
+    
+    .price-wrap .price-discount {
+      font-size: 1.5rem;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    
+    /* Accordions */
+    .accordion {
+      border-top: 1px solid var(--border-light);
+    }
+    
+    .accordion-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+    
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 1.5rem 0;
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    
+    .accordion-content-inner {
+      padding-bottom: 1.5rem;
+    }
+    
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+    }
+    
+    .accordion-item.active .icon-plus {
+      display: none;
+    }
+    
+    .accordion-item:not(.active) .icon-minus {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">Sanné</a>
+      <div class="nav-links">
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#philosophy">Philosophy</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="cart-icon" onclick="window.location.href='checkout.html'">
+        <i data-lucide="shopping-bag"></i>
+        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Product Details -->
+  <section class="section product-page">
+    <div class="container product-grid">
+      
+      <div class="product-gallery fade-in" id="product-image-container">
+        <!-- Injected via JS -->
+      </div>
+      
+      <div class="product-info fade-in" style="transition-delay: 0.1s;">
+        <h1 id="product-title">Loading...</h1>
+        <div class="subtitle" id="product-subtitle"></div>
+        <div class="price-wrap" id="product-price-container">
+           <!-- Injected via JS -->
+        </div>
+        
+        <div class="actions">
+          <div class="qty-selector">
+            <button onclick="updateQty('qty', -1)">-</button>
+            <input type="number" id="qty" value="1" min="1" readonly>
+            <button onclick="updateQty('qty', 1)">+</button>
+          </div>
+          <button class="btn" style="flex: 1;" onclick="handleAddToCart()">
+            <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i> Order on WhatsApp
+          </button>
+        </div>
+        
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              What it does
+              <i data-lucide="plus" class="icon-plus"></i><i data-lucide="minus" class="icon-minus"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner" id="desc-what">Deeply nourishes and locks in moisture for long-lasting hydration and a radiant glow.</div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              How to use
+              <i data-lucide="plus" class="icon-plus"></i><i data-lucide="minus" class="icon-minus"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner" id="desc-how">Apply a generous amount to clean skin. Massage gently until fully absorbed. Use daily for best results.</div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              Shipping & payment
+              <i data-lucide="plus" class="icon-plus"></i><i data-lucide="minus" class="icon-minus"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">Currently shipping across Egypt. We offer Cash on Delivery (COD) as our primary payment method. Our team will contact you to confirm delivery details after your order is placed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p style="color: rgba(253, 252, 249, 0.5); font-size: 0.9rem;">© Sanné 2026. Made for soft, lasting care.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let currentProduct = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+      
+      if (id && PRODUCTS[id]) {
+        currentProduct = PRODUCTS[id];
+        document.title = `${currentProduct.title} | Sanné`;
+        document.getElementById('product-title').textContent = currentProduct.title;
+        document.getElementById('product-subtitle').textContent = currentProduct.subtitle;
+        
+        document.getElementById('product-price-container').innerHTML = `
+          <span class="price-original">${currentProduct.originalPrice} EGP</span>
+          <span class="price-discount">Launch Offer: ${currentProduct.price} EGP</span>
+        `;
+        
+        document.getElementById('product-image-container').innerHTML = `
+          <span class="launch-badge">Launch Offer</span>
+          <img src="${currentProduct.img}" alt="${currentProduct.title}" onerror="this.src='${currentProduct.fallbackImg}'">
+        `;
+      } else {
+        document.getElementById('product-title').textContent = 'Product Not Found';
+      }
+    });
+
+    function handleAddToCart() {
+      if (!currentProduct) return;
+      directWhatsAppOrder(currentProduct.id, 'qty');
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.parentElement;
+      const wasActive = item.classList.contains('active');
+      
+      document.querySelectorAll('.accordion-item').forEach(el => {
+        el.classList.remove('active');
+      });
+      
+      if (!wasActive) {
+        item.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
